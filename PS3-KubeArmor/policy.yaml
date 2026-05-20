@@ -1,0 +1,30 @@
+# KubeArmor policy for Wisecow workload
+# Applies runtime restrictions to pods labeled app=wisecow
+
+apiVersion: security.kubearmor.com/v1
+kind: KubeArmorPolicy
+
+metadata:
+  name: wisecow-zero-trust
+  namespace: default
+
+spec:
+  # Target Wisecow application pods
+  selector:
+    matchLabels:
+      app: wisecow
+
+  process:
+    matchPaths:
+      # Block shell execution inside container
+      - path: /bin/sh
+
+      # Block curl usage to limit outbound command execution
+      - path: /usr/bin/curl
+    action: Block
+
+  file:
+    matchPaths:
+      # Restrict access to sensitive system file
+      - path: /etc/passwd
+    action: Block

@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: wisecow-service
+  labels:
+    app: wisecow
+spec:
+  # Service target selector
+  selector:
+    app: wisecow
+
+  ports:
+    - name: http
+      protocol: TCP
+      # Cluster service port
+      port: 80
+      # Container listener
+      targetPort: 4499
+
+  # Internal cluster endpoint
+  type: ClusterIP
